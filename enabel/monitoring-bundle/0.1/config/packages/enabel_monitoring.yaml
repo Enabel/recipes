@@ -1,0 +1,8 @@
+# The defaults below apply as is: uncomment a key only to change it.
+#enabel_monitoring:
+    # Minimum Monolog level of the logs sent to the tracker.
+    #logs_level: warning
+    # Attach the authenticated user (without IP address) to events.
+    #user_info: false
+    # Request headers kept on events (allow list, replaces the default when set).
+    #http_headers: [user-agent, accept-language, content-type]
