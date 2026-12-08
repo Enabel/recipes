@@ -5,4 +5,4 @@
        <comment>echo >> .environment 'export SENTRY_ENVIRONMENT="$PLATFORM_ENVIRONMENT_TYPE"'</comment>
        <comment>echo >> .environment 'export SENTRY_RELEASE="$PLATFORM_TREE_ID"'</comment>
     4. Set <comment>env:SENTRY_DSN</comment> per environment, from the Rustrak project
-    5. Cron check-ins (optional, symfony/scheduler 8.2+): mark a scheduled message with <comment>Enabel\Monitoring\Scheduler\MonitoredCron</comment>, see the bundle README
+    5. Cron check-ins (optional, symfony/scheduler and symfony/messenger 8.2+, the Messenger worker sends the check-ins): mark a scheduled message with <comment>Enabel\Monitoring\Scheduler\MonitoredCron</comment>, see the bundle README
