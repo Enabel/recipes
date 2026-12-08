@@ -1,0 +1,55 @@
+{
+    "manifests": {
+        "enabel/monitoring-bundle": {
+            "manifest": {
+                "bundles": {
+                    "Enabel\\Monitoring\\EnabelMonitoringBundle": [
+                        "all"
+                    ]
+                },
+                "copy-from-recipe": {
+                    "config/": "%CONFIG_DIR%/"
+                },
+                "env": {
+                    "SENTRY_ENVIRONMENT": "local",
+                    "SENTRY_RELEASE": "",
+                    "SENTRY_TRACES_SAMPLE_RATE": ""
+                },
+                "post-install-output": [
+                    "  * Your monitoring integration is almost ready:",
+                    "    1. Flex does not change the environments of a bundle that is already registered: in <comment>config/bundles.php</comment>, set <comment>Sentry\\SentryBundle\\SentryBundle</comment> to <comment>['all' => true]</comment>",
+                    "    2. Delete <comment>config/packages/sentry.yaml</comment> (added by the Sentry recipe): the bundle provides the configuration. Delete it again if <comment>composer recipes:update</comment> brings it back",
+                    "    3. On Upsun, append the exports to <comment>.environment</comment> in the build hook (a plain export does not reach the runtime):",
+                    "       <comment>echo >> .environment 'export SENTRY_ENVIRONMENT=\"$PLATFORM_ENVIRONMENT_TYPE\"'</comment>",
+                    "       <comment>echo >> .environment 'export SENTRY_RELEASE=\"$PLATFORM_TREE_ID\"'</comment>",
+                    "    4. Set <comment>env:SENTRY_DSN</comment> per environment, from the Rustrak project",
+                    "    5. Cron check-ins (optional, symfony/scheduler and symfony/messenger 8.2+, the Messenger worker sends the check-ins): mark a scheduled message with <comment>Enabel\\Monitoring\\Scheduler\\MonitoredCron</comment>, see the bundle README",
+                    "    6. Web traffic (optional, twig/twig): add <comment>{{ enabel_web_traffic() }}</comment> to the <comment><head></comment> of the layout, allow the Rustrak host in the CSP (script-src, connect-src) and turn the Web Traffic plugin on for the project in Rustrak, see the bundle README"
+                ]
+            },
+            "files": {
+                "config/packages/enabel_monitoring.yaml": {
+                    "contents": [
+                        "# The defaults below apply as is: uncomment a key only to change it.",
+                        "#enabel_monitoring:",
+                        "    # Minimum Monolog level of the logs sent to the tracker.",
+                        "    #logs_level: warning",
+                        "    # Attach the authenticated user (without IP address) to events.",
+                        "    #user_info: false",
+                        "    # Request headers kept on events (allow list, replaces the default when set).",
+                        "    #http_headers: [user-agent, accept-language, content-type]",
+                        "    # Sentry environments that send the cron check-ins of scheduled messages marked with MonitoredCron.",
+                        "    #crons:",
+                        "        #environments: [production]",
+                        "    # Sentry environments where enabel_web_traffic() loads the Web Traffic script.",
+                        "    #web_traffic:",
+                        "        #environments: [production]",
+                        ""
+                    ],
+                    "executable": false
+                }
+            },
+            "ref": "d71881d68f62c78cfbfd18879e38722519ee69e4"
+        }
+    }
+}

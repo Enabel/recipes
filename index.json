@@ -13,7 +13,8 @@
         ],
         "enabel/monitoring-bundle": [
             "0.1",
-            "0.2"
+            "0.2",
+            "0.3"
         ],
         "enabel/partner-countries-bundle": [
             "1.0"
