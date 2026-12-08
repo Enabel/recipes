@@ -11,6 +11,11 @@ defaults:
 
 jobs:
   call-flex-update:
+    # The callable workflow force-pushes the generated index to the flex/main branch.
+    permissions:
+      contents: write
     uses: symfony/recipes/.github/workflows/callable-flex-update.yml@main
     with:
       contrib: true
+    secrets:
+      token: ${{ secrets.GITHUB_TOKEN }}
