@@ -1,0 +1,13 @@
+{
+  "bundles": {
+    "Enabel\\Monitoring\\EnabelMonitoringBundle": ["all"]
+  },
+  "copy-from-recipe": {
+    "config/": "%CONFIG_DIR%/"
+  },
+  "env": {
+    "SENTRY_ENVIRONMENT": "local",
+    "SENTRY_RELEASE": "",
+    "SENTRY_TRACES_SAMPLE_RATE": ""
+  }
+}

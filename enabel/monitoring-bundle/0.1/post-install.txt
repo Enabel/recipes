@@ -1,0 +1,5 @@
+  * Your monitoring integration is almost ready:
+    1. Flex does not change the environments of a bundle that is already registered: in <comment>config/bundles.php</comment>, set <comment>Sentry\SentryBundle\SentryBundle</comment> to <comment>['all' => true]</comment>
+    2. Delete <comment>config/packages/sentry.yaml</comment> (added by the Sentry recipe): the bundle provides the configuration
+    3. On Upsun, make the build hook export <comment>SENTRY_ENVIRONMENT</comment> and <comment>SENTRY_RELEASE</comment>
+    4. Set <comment>env:SENTRY_DSN</comment> per environment, from the Rustrak project
