@@ -16,6 +16,9 @@
             "0.2",
             "0.3"
         ],
+        "enabel/oidc-bundle": [
+            "1.0"
+        ],
         "enabel/partner-countries-bundle": [
             "1.0"
         ],
