@@ -1,7 +1,7 @@
 enabel_oidc:
     # Route of the local login form: where a refused sign-in goes back to.
     login_route: app_login
-    # E-mail domain of the staff (an empty string disables the check).
+    # E-mail domain of the staff (an empty string refuses every OIDC sign-in: no domain is staff).
     staff_domain: enabel.be
     # firewall: main
     # failure_display: flash
