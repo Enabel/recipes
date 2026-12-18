@@ -1,0 +1,23 @@
+enabel_oidc:
+    # Route of the local login form: where a refused sign-in goes back to.
+    login_route: app_login
+    # E-mail domain of the staff (an empty string disables the check).
+    staff_domain: enabel.be
+    # firewall: main
+    # failure_display: flash
+
+when@test:
+    services:
+        Enabel\OidcBundle\Test\FakeOidcProvider: ~
+        enabel_oidc.http_client:
+            alias: Enabel\OidcBundle\Test\FakeOidcProvider
+
+when@prod:
+    monolog:
+        handlers:
+            oidc:
+                type: stream
+                path: php://stderr
+                level: info
+                channels: [oidc]
+                formatter: monolog.formatter.json

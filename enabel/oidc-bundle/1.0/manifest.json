@@ -1,0 +1,24 @@
+{
+  "bundles": {
+    "Enabel\\OidcBundle\\EnabelOidcBundle": ["all"]
+  },
+  "copy-from-recipe": {
+    "config/": "%CONFIG_DIR%/"
+  },
+  "env": {
+    "OIDC_ENABLED": "false",
+    "OIDC_PROVIDER_URI": "",
+    "OIDC_CLIENT_ID": "",
+    "OIDC_CLIENT_SECRET": "",
+    "OIDC_CLIENT_CERTIFICATE": "",
+    "OIDC_USER_IDENTIFIER_CLAIM": "preferred_username"
+  },
+  "dotenv": {
+    "test": {
+      "OIDC_PROVIDER_URI": "https://idp.test",
+      "OIDC_CLIENT_ID": "app-test",
+      "OIDC_CLIENT_SECRET": "test-secret",
+      "OIDC_USER_IDENTIFIER_CLAIM": "email"
+    }
+  }
+}
