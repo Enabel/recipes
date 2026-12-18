@@ -4,6 +4,8 @@
     3. Add the parameter <comment>enabel_oidc.default_claim: preferred_username</comment> (used when OIDC_USER_IDENTIFIER_CLAIM is empty), and make your user provider call <comment>StaffIdentifier::assertStaff()</comment>, see the docs
     4. If <comment>config/routes/security.yaml</comment> already existed, Flex left it alone: check it loads <comment>security.route_loader</comment> (type: service), not only <comment>security.route_loader.logout</comment>, then run <comment>bin/console debug:router | grep oidc</comment>
     5. With nelmio/security-bundle, allow <comment>login.microsoftonline.com</comment> and <comment>auth.enabel.be</comment> (and <comment>idp.test</comment> in test) in the CSP
-    6. Set <comment>OIDC_PROVIDER_URI</comment>, <comment>OIDC_CLIENT_ID</comment> and <comment>OIDC_CLIENT_CERTIFICATE</comment> per environment, then <comment>OIDC_ENABLED=true</comment>. Never commit them
-    7. Add the certificate renewal to the <comment>Makefile</comment>:
+    6. The recipe writes a production Monolog handler named <comment>oidc</comment> (stderr, JSON, channel oidc) in <comment>config/packages/enabel_oidc.yaml</comment> (<comment>when@prod</comment>); it needs <comment>symfony/monolog-bundle</comment>. If your application already has its own <comment>oidc</comment> handler, only one is kept (same name: merged); under another name the channel is logged twice
+    7. Set <comment>OIDC_PROVIDER_URI</comment>, <comment>OIDC_CLIENT_ID</comment> and <comment>OIDC_CLIENT_CERTIFICATE</comment> per environment, then <comment>OIDC_ENABLED=true</comment>. Never commit them
+    8. Add the certificate renewal to the <comment>Makefile</comment>:
        <comment>oidc-local-cert: ; vendor/bin/enabel-oidc-certificate --app <name> --local</comment>
+    The profile photo is saved through Doctrine when it is installed
