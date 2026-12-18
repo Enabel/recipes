@@ -12,12 +12,3 @@ when@test:
         enabel_oidc.http_client:
             alias: Enabel\OidcBundle\Test\FakeOidcProvider
 
-when@prod:
-    monolog:
-        handlers:
-            oidc:
-                type: stream
-                path: php://stderr
-                level: info
-                channels: [oidc]
-                formatter: monolog.formatter.json
